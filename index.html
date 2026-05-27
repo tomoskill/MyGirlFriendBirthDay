@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ EDIT: Change the tab title -->
+  <title>Happy Birthday, My Love 💕</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Romantic & elegant font pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Favicon: tiny heart emoji as SVG data URI -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>" />
+</head>
+
+<body>
+  <!-- ============================================================
+       LOADING SCREEN
+       ============================================================ -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="loading-hearts">
+        <span class="lh lh1">💕</span>
+        <span class="lh lh2">✨</span>
+        <span class="lh lh3">💖</span>
+      </div>
+      <!-- ✏️ EDIT: Loading message -->
+      <p class="loading-text">Preparing something special for you…</p>
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PARTICLE CANVAS (floating hearts/stars)
+       ============================================================ -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ============================================================
+       MUSIC TOGGLE (fixed position)
+       ============================================================ -->
+  <button id="music-btn" class="music-toggle" title="Toggle Music">
+    <span class="music-icon">🎵</span>
+  </button>
+  <!-- Audio: replace src with your audio file or a hosted URL -->
+  <audio id="bg-music" loop>
+    <!-- ✏️ EDIT: Replace with your romantic music URL -->
+    <source src="คนโปรด ( fav per ) - Pearpilincys  Special song.mp3" type="audio/mpeg" />
+
+  </audio>
+  <!-- ============================================================
+       MAIN APP WRAPPER
+       ============================================================ -->
+  <main id="app" class="hidden">
+
+    <!-- ── SECTION 1: LANDING ── -->
+    <section id="landing" class="section section--landing">
+      <div class="landing-content">
+        <p class="landing-pre">✨ A little something just for you ✨</p>
+        <!-- ✏️ EDIT: Main heading -->
+        <h1 class="landing-title">Happy Birthday<br /><em>My Love</em> 💕</h1>
+        <!-- ✏️ EDIT: Subtitle / her name -->
+        <p class="landing-subtitle">To the most wonderful soul I have ever known — today is all about <em>you</em>.</p>
+        <button class="btn btn--primary" id="open-surprise-btn">Open Your Surprise 💌</button>
+      </div>
+      <div class="scroll-indicator">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- ── SECTION 2: BIRTHDAY MESSAGE ── -->
+    <section id="message" class="section section--message reveal">
+      <div class="section-inner">
+        <span class="section-tag">A love letter ✉️</span>
+        <h2 class="section-title">Words from the Heart</h2>
+        <div class="typewriter-wrapper">
+          <p id="typewriter-text" class="typewriter"></p>
+        </div>
+        <!-- ✏️ EDIT: Your heartfelt message paragraphs -->
+        <div class="message-body reveal-child">
+          <p id="msg1" class="msg1">สวัสดีนะคะวันนี้วันเกิดใครเอ่ย เอ๋? วันนี้วันเกิดคนสวยนิคะ
+            สุขสันต์วันเกิดนะคะปีนี้ก็ 19 แล้ว ปีนี้เค้าขอให้เธอมีความสุขมากๆนะคะ
+            ไม่ว่าเธอคิดอะไรก็ขอให้สมหวังขอให้คิดอะไรก็ได้สิ่งนั้นนะคะ</p>
+          <p id="msg2" class="msg2">และเค้าอยากขอพรให้เค้ามีเธอแบบนี้ไปทุกๆปีนะคะ
+            เค้าอยากถือเค้กให้เธอเป่าเทียนเธอในทุกๆปีนะคะ
+            เค้ามีความสุขที่มีเธอมากและหวังว่าเธอจะมีความสุขที่ได้อยู่กับเค้าเช่นกัน เค้ารักเธอมากกก
+            เค้าสัญญาว่าจะอยู่กับเธอในทุกๆเทศกาลนะคะ แน่นอนว่าจิรทีปต์จะไม่ทิ้งคุณไปไหนแน่นอน
+            จุ้บๆเค้ารักคนสวยของเค้าที่สุดเลยค่ะ</p>
+          <p id="msg3" class="msg3">ปีนี้เค้าอาจจะไม่มีอะไรยิ่งใหญ่ เค้าขอโทษด้วยน้า
+            ไว้โอกาสว่างๆเค้าจะพาเธอไปหาอะไรอร่อยๆกินนะคะ จุ้บๆ</p>
+        </div>
+        <div class="floating-rose">🌹</div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 3: MEMORY TIMELINE ── -->
+    <section id="timeline" class="section section--timeline reveal">
+      <div class="section-inner">
+        <span class="section-tag">Our story 📖</span>
+        <h2 class="section-title">Moments That Matter</h2>
+        <div class="timeline-slider" id="timeline-slider">
+          <!-- Cards are generated by JS from script.js MEMORIES array -->
+        </div>
+        <div class="timeline-nav">
+          <button class="tl-btn" id="tl-prev">←</button>
+          <div class="tl-dots" id="tl-dots"></div>
+          <button class="tl-btn" id="tl-next">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 4: REASONS I LOVE YOU ── -->
+    <section id="reasons" class="section section--reasons reveal">
+      <div class="section-inner">
+        <span class="section-tag">Because… 💭</span>
+        <h2 class="section-title">Reasons I Love You</h2>
+        <p class="section-sub">กดเพื่อได้ข้อความ ความลับสุดยอด 120 ข้อ.</p>
+        <div class="reason-card" id="reason-card">
+          <span class="reason-num" id="reason-num">#1</span><p class="REASONS" id="REASONS"></p>
+          <p class="reason-text" id="reason-text">Click below to discover a reason ✨</p>
+        </div>
+        <button class="btn btn--soft" id="next-reason-btn">Another reason 💕</button>
+        <div id="heart-burst" class="heart-burst"></div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 5: SECRET MESSAGE ── -->
+    <section id="secret" class="section section--secret reveal">
+      <div class="section-inner">
+        <span class="section-tag">Shhh… 🔒</span>
+        <h2 class="section-title">A Secret Just for You</h2>
+        <div id="secret-lock">
+          <p class="secret-hint">
+            <!-- ✏️ EDIT: Change the hint for the password -->
+            ใส่รหัสเพื่อปลดล็อค (format: DDMMYYYY)</em>
+          </p>
+          <div class="lock-input-row">
+            <input type="password" id="secret-input" class="secret-input" placeholder="••••••••" maxlength="8" />
+            <button class="btn btn--soft" id="unlock-btn">Unlock 🗝️</button>
+          </div>
+          <p id="secret-error" class="secret-error"></p>
+        </div>
+        <div id="secret-revealed" class="secret-revealed hidden">
+          <!-- ✏️ EDIT: Your secret long message -->
+          <div class="secret-message-content">
+            <p class="secret-msg-line">ให้แด่คนที่สวยที่สุดในโลก</p>
+            <p>คุณทายรหัสถูกต้อง !! เก่งมากกกก เค้ารักเธอนะคะ เค้าอยากมีเธอในทุกๆปีเลยย อยากให้เธอกินข้าวอร่อย
+              นอนอิ่มในทุกๆวัน มีความสุขกับชีวิตมากๆ ได้ใช้ชีวิตในรัวมหาลัย ได้เจอสังคมที่ดี มีเพื่อนที่ดี
+              เค้าอยากมีเธอไปจนแก่ คนเอาไปโม้ได้เลยว่า ปู่รักย่ามาตั้งแต่ย่ายังใส่ชุดนักเรียน ม.ปลาย ตั้งแต่
+              เธอยังตัดหน้าม้าไม่เท่ากัน ตั้งแต่ เธอยังชอบร้องไห้อยู่บ่อยๆ ตั้งแต่ เธอยังนอนอ้วนเปิดไฟในทุกๆคืน
+              เค้าอยากโม้แบบนี้มากๆนะคะเค้าหวังว่ารักเราจะอยู่ไปตลอด เค้ารักเธอมากๆๆๆๆ
+              ไม่มีวันเบื่อเธอแน่นอนค่ะเค้ามีความสุขที่สุดที่มีเธอ มีความสุขที่สุดที่ได้คบเธอ และ
+              ดีใจที่โลกหมุนเรามาเจอกันนะคะ ดวงอะไรไม่รู้ที่พาเรามาเจอกันแบบ งงๆ แต่เค้าก็ดีใจนะคะที่เราได้เจอกัน
+              รักอ้วนสุดๆ </p>
+            <p class="secret-msg-closing">จากคนที่หล่อที่สุด💗</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 6: MINI GAME ── -->
+    <section id="game" class="section section--game reveal">
+      <div class="section-inner">
+        <span class="section-tag">Let's play! 🎮</span>
+        <h2 class="section-title">Catch the Hearts</h2>
+        <p class="section-sub">Catch <strong>15 hearts</strong> to unlock a special message!</p>
+        <div class="game-ui">
+          <div class="game-score-row">
+            <span>Score: <strong id="game-score">0</strong></span>
+            <span>Goal: <strong>15 💕</strong></span>
+          </div>
+          <div id="game-area" class="game-area">
+            <p class="game-start-msg" id="game-start-msg">Tap START to play 🎀</p>
+          </div>
+          <div class="game-controls">
+            <button class="btn btn--soft" id="game-start-btn">Start Game 🎀</button>
+          </div>
+          <div id="game-win-msg" class="game-win-msg hidden">
+            <!-- ✏️ EDIT: Win message text -->
+            <p>อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน
+              อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน
+              อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน
+              อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน
+              อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน
+              อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน
+              อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน
+              อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน อ้วน
+            </p>
+            <p><strong>ถึงคนที่อ้วนที่สุด 🤗💕</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 8: FINAL SURPRISE ── -->
+    <section id="finale" class="section section--finale reveal">
+      <canvas id="confetti-canvas"></canvas>
+      <div class="section-inner finale-inner">
+        <div class="finale-hearts">💕 ✨ 💖 🌸 ✨ 💕</div>
+        <!-- ✏️ EDIT: Final message -->
+        <h2 class="finale-title">เย้คุณมาถึงจุดสุดท้ายของเว็บแล้วว ❤️</h2>
+        <p class="finale-sub">ขอบคุณนะคะที่เลื่อนมาจนสุด เค้ารักเธอมากนะคะ หวังว่าจะเป็นของขวัญเล็กๆให้เธอชอบได้นะคะ</p>
+        <!-- ✏️ EDIT: Your name here -->
+        <p class="finale-sign">By คนที่มีแฟนอ้วนที่สุดในโลก 💌</p>
+        <button class="btn btn--primary" id="replay-btn">Replay the Magic ✨</button>
+      </div>
+    </section>
+
+  </main><!-- /app -->
+
+  <script src="script.js"></script>
+</body>
+
+</html>
